@@ -1,3 +1,6 @@
-pandas
-scikit-learn
-openpyxl
+pip list | findstr /i "pandas scikit-learn openpyxl numpy"
+
+pandas==X.Y.Z
+numpy==X.Y.Z
+scikit-learn==X.Y.Z
+openpyxl==X.Y.Z

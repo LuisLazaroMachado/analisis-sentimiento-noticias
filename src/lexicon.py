@@ -1,8 +1,5 @@
 """
 Análisis de Sentimiento de Noticias - Versión Ligera (Basada en Léxico)
-Autor: [Tu nombre]
-Nota: Desarrollado con asistencia de Claude (Anthropic)
-
 Alternativa más rápida usando diccionarios de palabras positivas/negativas
 """
 
