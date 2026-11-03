@@ -52,7 +52,7 @@ Limpieza aplicada al set etiquetado: 1 fila corrupta (columnas desplazadas), 2 n
 - **El léxico tiene señal débil y baja cobertura.** En el 24% de las noticias no se activa ninguna palabra del diccionario (balance exactamente 0).
 - **La calibración del umbral no generalizó.** Mejoró el resultado en train (accuracy 0.42 → 0.48), pero en test volvió a 0.40. Era ajuste a los datos de entrenamiento.
 - **El balanceo de clases fue la mejora más útil.** En validación cruzada, el F1 macro pasó de 0.537 a 0.594. Sin balanceo, el modelo clasificaba como Positivo (la clase mayoritaria) buena parte de las noticias negativas (recall de Negativo: 0.31 en validación cruzada; 0.54 con balanceo, medido en test).
-- **Las etiquetas parecen reflejar el tema más que el tono léxico (hipótesis).** Las palabras más influyentes de la clase Neutro son deportivas (`partidos`, `copa`, `torneo`, `libertadores`), mientras que Negativo se asocia con `víctima`, `hospital`, `emergencia` y Positivo con `crecimiento`, `destacó`, `desarrollo`, `obras`. No se verificó con los criterios del etiquetado, porque no están documentados.
+- **Las etiquetas parecen reflejar el tema más que el tono léxico (hipótesis).** En el modelo inicial (sin balanceo de clases), las palabras más influyentes de la clase Neutro son deportivas (`partidos`, `copa`, `torneo`, `libertadores`), mientras que Negativo se asocia con `víctima`, `hospital`, `emergencia` y Positivo con `crecimiento`, `destacó`, `desarrollo`, `obras`. No se verificó con los criterios del etiquetado, porque no están documentados.
 
 ## Limitaciones
 
