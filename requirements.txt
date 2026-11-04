@@ -1,6 +1,4 @@
-pip list | findstr /i "pandas scikit-learn openpyxl numpy"
-
-pandas==X.Y.Z
-numpy==X.Y.Z
-scikit-learn==X.Y.Z
-openpyxl==X.Y.Z
+pandas==2.3.3
+numpy==2.2.6
+scikit-learn==1.8.0
+openpyxl==3.1.5
