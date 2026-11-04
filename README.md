@@ -62,7 +62,7 @@ Limpieza aplicada al set etiquetado: 1 fila corrupta (columnas desplazadas), 2 n
 
 ## Reproducir
 
-Requiere Python 3.11. Los comandos se ejecutan desde la raíz del repositorio.
+Requiere Python 3.12. Los comandos se ejecutan desde la raíz del repositorio.
 
 ```bash
 git clone https://github.com/LuisLazaroMachado/analisis-sentimiento-noticias
