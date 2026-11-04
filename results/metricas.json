@@ -1,0 +1,65 @@
+{
+  "n_test": 199,
+  "modelos": {
+    "Mayoritario": {
+      "accuracy": 0.397,
+      "f1_macro": 0.1894
+    },
+    "Léxico (umbral 0.5)": {
+      "accuracy": 0.402,
+      "f1_macro": 0.3946
+    },
+    "Léxico (umbral 0.15)": {
+      "accuracy": 0.397,
+      "f1_macro": 0.3951
+    },
+    "TF-IDF + LogReg": {
+      "accuracy": 0.5879,
+      "f1_macro": 0.5824
+    }
+  },
+  "por_clase": {
+    "Negativo": {
+      "precision": 0.5556,
+      "recall": 0.5357,
+      "f1-score": 0.5455,
+      "support": 56.0
+    },
+    "Neutro": {
+      "precision": 0.5441,
+      "recall": 0.5781,
+      "f1-score": 0.5606,
+      "support": 64.0
+    },
+    "Positivo": {
+      "precision": 0.6494,
+      "recall": 0.6329,
+      "f1-score": 0.641,
+      "support": 79.0
+    }
+  },
+  "matriz_confusion": {
+    "etiquetas": [
+      "Negativo",
+      "Neutro",
+      "Positivo"
+    ],
+    "valores": [
+      [
+        30,
+        14,
+        12
+      ],
+      [
+        12,
+        37,
+        15
+      ],
+      [
+        12,
+        17,
+        50
+      ]
+    ]
+  }
+}

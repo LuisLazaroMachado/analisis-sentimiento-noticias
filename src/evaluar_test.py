@@ -1,49 +1,70 @@
+"""Evaluación final en test (se ejecuta una sola vez, con la configuración ya congelada).
+
+Imprime la tabla de resultados y guarda results/metricas.json.
+"""
+
+import json
+
 import numpy as np
 import pandas as pd
 from sklearn.dummy import DummyClassifier
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score
-from sklearn.pipeline import make_pipeline
-from lexicon import AnalizadorLexicon
 
-train = pd.read_csv("data/train.csv")
-test = pd.read_csv("data/test.csv")
-X_train = train["Título"] + ". " + train["Cuerpo"]
-X_test = test["Título"] + ". " + test["Cuerpo"]
-y_train, y_test = train["Tono General"], test["Tono General"]
+from lexicon import UMBRAL_ORIGINAL, calcular_balances, predecir_por_umbral
+from modelo import DATOS, ETIQUETAS, RESULTADOS, cargar_particion, construir_modelo
 
-resultados = {}
+# Umbral elegido en train con calibrar_umbral.py
+UMBRAL_CALIBRADO = 0.15
 
-# 1. Baseline mayoritario
-base = DummyClassifier(strategy="most_frequent").fit(np.zeros((len(y_train), 1)), y_train)
-resultados["Mayoritario"] = base.predict(np.zeros((len(y_test), 1)))
 
-# 2. Léxico: umbral original y calibrado
-analizador = AnalizadorLexicon()
-balance = np.array([analizador.clasificar_noticia(t, c)[1]
-                    for t, c in zip(test["Título"], test["Cuerpo"])])
+def main():
+    X_train, y_train = cargar_particion("train")
+    X_test, y_test = cargar_particion("test")
+    test = pd.read_csv(DATOS / "test.csv")
 
-def por_umbral(b, t):
-    return np.where(b > t, "Positivo", np.where(b < -t, "Negativo", "Neutro"))
+    resultados = {}
 
-resultados["Léxico (umbral 0.5)"] = por_umbral(balance, 0.5)
-resultados["Léxico (umbral 0.15)"] = por_umbral(balance, 0.15)
+    # 1. Baseline mayoritario
+    base = DummyClassifier(strategy="most_frequent").fit(np.zeros((len(y_train), 1)), y_train)
+    resultados["Mayoritario"] = base.predict(np.zeros((len(y_test), 1)))
 
-# 3. Modelo supervisado
-modelo = make_pipeline(
-    TfidfVectorizer(ngram_range=(1, 2), min_df=2, sublinear_tf=True),
-    LogisticRegression(max_iter=1000, C=1, class_weight="balanced"),
-).fit(X_train, y_train)
-pred_modelo = modelo.predict(X_test)
-resultados["TF-IDF + LogReg"] = pred_modelo
+    # 2. Léxico: umbral original y calibrado
+    balance = calcular_balances(test)
+    resultados[f"Léxico (umbral {UMBRAL_ORIGINAL})"] = predecir_por_umbral(balance, UMBRAL_ORIGINAL)
+    resultados[f"Léxico (umbral {UMBRAL_CALIBRADO})"] = predecir_por_umbral(balance, UMBRAL_CALIBRADO)
 
-print(f"{'Modelo':<24}{'accuracy':>9}{'f1_macro':>10}")
-for nombre, pred in resultados.items():
-    acc = accuracy_score(y_test, pred)
-    f1 = f1_score(y_test, pred, average="macro")
-    print(f"{nombre:<24}{acc:>9.3f}{f1:>10.3f}")
+    # 3. Modelo supervisado
+    modelo = construir_modelo().fit(X_train, y_train)
+    pred_modelo = modelo.predict(X_test)
+    resultados["TF-IDF + LogReg"] = pred_modelo
 
-etiquetas = ["Negativo", "Neutro", "Positivo"]
-print(classification_report(y_test, pred_modelo, labels=etiquetas))
-print(confusion_matrix(y_test, pred_modelo, labels=etiquetas))
+    print(f"{'Modelo':<24}{'accuracy':>9}{'f1_macro':>10}")
+    metricas = {}
+    for nombre, pred in resultados.items():
+        acc = accuracy_score(y_test, pred)
+        f1 = f1_score(y_test, pred, average="macro")
+        metricas[nombre] = {"accuracy": round(acc, 4), "f1_macro": round(f1, 4)}
+        print(f"{nombre:<24}{acc:>9.3f}{f1:>10.3f}")
+
+    print(classification_report(y_test, pred_modelo, labels=ETIQUETAS))
+    matriz = confusion_matrix(y_test, pred_modelo, labels=ETIQUETAS)
+    print(matriz)
+
+    RESULTADOS.mkdir(exist_ok=True)
+    salida = {
+        "n_test": int(len(y_test)),
+        "modelos": metricas,
+        "por_clase": {
+            clase: {k: round(v, 4) for k, v in valores.items()}
+            for clase, valores in classification_report(
+                y_test, pred_modelo, labels=ETIQUETAS, output_dict=True).items()
+            if clase in ETIQUETAS
+        },
+        "matriz_confusion": {"etiquetas": ETIQUETAS, "valores": matriz.tolist()},
+    }
+    (RESULTADOS / "metricas.json").write_text(
+        json.dumps(salida, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
