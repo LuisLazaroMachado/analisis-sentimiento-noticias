@@ -17,3 +17,6 @@ desktop.ini
 
 # Archivos generados
 data/noticias_etiquetadas_limpio.csv
+
+.pytest_cache/
+.streamlit/secrets.toml
