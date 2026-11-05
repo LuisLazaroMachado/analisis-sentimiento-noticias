@@ -6,7 +6,7 @@ Clasificación del tono (**Positivo / Neutro / Negativo**) de 991 noticias en es
 
 ## Demo
 
-**[Probar la demo en vivo](https://analisis-sentimiento-noticias-luis-lazaro.streamlit.app)**: pega una noticia en español (250 a 1000 palabras) y el modelo estima su tono, muestra qué tan seguro está y subraya las palabras que más pesaron en la decisión. Las apps gratuitas de Streamlit se duermen tras un tiempo sin visitas, así que la primera carga puede tardar unos segundos.
+**[Probar la demo en vivo](https://analysis-sentimiento-noticias-luis-lazaro.streamlit.app)**: pega una noticia en español (250 a 1000 palabras) y el modelo estima su tono, muestra qué tan seguro está y subraya las palabras que más pesaron en la decisión. Las apps gratuitas de Streamlit se duermen tras un tiempo sin visitas, así que la primera carga puede tardar unos segundos.
 
 ## Resultados
 
