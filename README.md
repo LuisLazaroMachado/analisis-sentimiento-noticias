@@ -1,5 +1,7 @@
 # Análisis de sentimiento en noticias latinoamericanas
 
+[![CI](https://github.com/LuisLazaroMachado/analisis-sentimiento-noticias/actions/workflows/ci.yml/badge.svg)](https://github.com/LuisLazaroMachado/analisis-sentimiento-noticias/actions/workflows/ci.yml)
+
 Clasificación del tono (**Positivo / Neutro / Negativo**) de 991 noticias en español de 8 países, comparando un baseline basado en léxico con un modelo supervisado (TF-IDF + regresión logística).
 
 **Resultado principal:** el modelo supervisado alcanza **F1 macro 0.58** (accuracy 0.59) en un conjunto de test que no se tocó durante el desarrollo. El léxico queda en F1 macro 0.40.
@@ -7,6 +9,8 @@ Clasificación del tono (**Positivo / Neutro / Negativo**) de 991 noticias en es
 ## Demo
 
 **[Probar la demo en vivo](https://analysis-sentimiento-noticias-luis-lazaro.streamlit.app)**: pega una noticia en español (250 a 1000 palabras) y el modelo estima su tono, muestra qué tan seguro está y subraya las palabras que más pesaron en la decisión. Las apps gratuitas de Streamlit se duermen tras un tiempo sin visitas, así que la primera carga puede tardar unos segundos.
+
+[![Demo: análisis del tono de una noticia](docs/dashboard.png)](https://analysis-sentimiento-noticias-luis-lazaro.streamlit.app)
 
 ## Resultados
 
@@ -41,7 +45,7 @@ Matriz de confusión (filas = real, columnas = predicho; orden Negativo, Neutro,
 
 999 noticias con etiqueta de tono (Positivo / Neutro / Negativo) de medios de Argentina, Chile, Colombia, Ecuador, México, Paraguay, Perú y Uruguay. Procedencia y limpieza en [`data/README.md`](data/README.md).
 
-Limpieza aplicada al set etiquetado: 1 fila corrupta (columnas desplazadas), 2 noticias sin cuerpo y 5 títulos duplicados eliminados (999 → 991). Los duplicados se eliminan antes de dividir para evitar fuga de datos entre train y test.
+Limpieza aplicada al set etiquetado: 1 fila corrupta (columnas desplazadas), 2 noticias sin cuerpo y 5 títulos duplicados eliminados (999 → 991: 394 Positivo, 319 Neutro, 278 Negativo), divididos en 792 noticias de entrenamiento y 199 de test. Los duplicados se eliminan antes de dividir para evitar fuga de datos entre train y test.
 
 ## Metodología
 
@@ -55,7 +59,7 @@ Limpieza aplicada al set etiquetado: 1 fila corrupta (columnas desplazadas), 2 n
 
 - **El léxico tiene señal débil y baja cobertura.** En el 24% de las noticias no se activa ninguna palabra del diccionario (balance exactamente 0).
 - **La calibración del umbral no generalizó.** Mejoró el resultado en train (accuracy 0.42 → 0.48), pero en test volvió a 0.40. Era ajuste a los datos de entrenamiento.
-- **El balanceo de clases fue la mejora más útil.** En validación cruzada, el F1 macro pasó de 0.537 a 0.594. Sin balanceo, el modelo clasificaba como Positivo (la clase mayoritaria) buena parte de las noticias negativas (recall de Negativo: 0.31 en validación cruzada; 0.54 con balanceo, medido en test).
+- **El balanceo de clases fue la mejora más útil.** En validación cruzada, el F1 macro pasó de 0.537 a 0.594. Sin balanceo, el modelo clasificaba como Positivo (la clase mayoritaria) buena parte de las noticias negativas (recall de Negativo en validación cruzada: 0.31 sin balanceo, 0.54 con balanceo; en test, con balanceo, también 0.54).
 - **Las etiquetas parecen reflejar el tema más que el tono léxico (hipótesis).** En el modelo inicial (sin balanceo de clases), las palabras más influyentes de la clase Neutro son deportivas (`partidos`, `copa`, `torneo`, `libertadores`), mientras que Negativo se asocia con `víctima`, `hospital`, `emergencia` y Positivo con `crecimiento`, `destacó`, `desarrollo`, `obras`. No se verificó con los criterios del etiquetado, porque no están documentados.
 
 ## Limitaciones
@@ -81,14 +85,18 @@ pytest                             # tests
 streamlit run app.py               # demo local
 ```
 
-Scripts opcionales: `calibrar_umbral.py`, `comparar_configuraciones.py` (selección de hiperparámetros) e `interpretar_modelo.py` (palabras más influyentes por clase).
+El resultado de `evaluar_test.py` debe coincidir con la tabla de Resultados; `pytest` lo comprueba.
+
+Scripts opcionales: `calibrar_umbral.py`, `comparar_configuraciones.py` (selección de hiperparámetros), `analizar_confianza.py` (acierto por nivel de confianza, usado en la demo) e `interpretar_modelo.py` (palabras más influyentes por clase).
 
 ## Estructura
 
 ```
+.github/   CI con GitHub Actions
 app.py     demo en Streamlit
 data/      datos de entrada y particiones train/test
 src/       baseline léxico, modelo, predicción, vistas y scripts del pipeline
+docs/      captura de la demo
 tests/     tests de datos, léxico, modelo, predicción y vistas
 results/   métricas de la evaluación final (metricas.json)
 ```
