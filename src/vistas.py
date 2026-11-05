@@ -56,7 +56,7 @@ html, body, .stApp, .stMarkdown, .stMarkdown p { font-family: var(--cuerpo); fon
   font-family: var(--mono); font-size: 12px; letter-spacing: .09em; text-transform: uppercase; color: var(--texto-2); }
 .nz-mast h1 { font-family: var(--display); font-weight: 500; font-size: clamp(2.1rem, 5vw, 3.5rem); line-height: 1.05;
               letter-spacing: -.02em; margin: .5rem 0 .9rem; padding: 0; color: var(--texto); }
-.nz-mast h1 em { font-style: normal; color: var(--neg); }
+.nz-mast h1 em { font-style: normal; color: var(--acento); }
 .nz-lede { max-width: 56ch; color: var(--texto-2); margin: 0; line-height: 1.55; }
 .nz-stat { text-align: right; }
 .nz-stat b { display: block; font-family: var(--display); font-weight: 500; font-size: 3.4rem; line-height: 1; letter-spacing: -.02em; }
@@ -76,12 +76,12 @@ div[data-baseweb="textarea"]:focus-within, div[data-baseweb="base-input"]:focus-
 .stButton > button[kind="primary"], .stButton > button[data-testid="stBaseButton-primary"] {
   background: var(--texto); color: var(--fondo); border: 1px solid var(--texto); }
 .stButton > button[kind="primary"]:hover:not(:disabled), .stButton > button[data-testid="stBaseButton-primary"]:hover:not(:disabled) {
-  background: var(--neg); border-color: var(--neg); color: #fff; transform: translateY(-1px); }
+  background: var(--acento); border-color: var(--acento); color: var(--fondo); transform: translateY(-1px); }
 .stButton > button[kind="secondary"], .stButton > button[data-testid="stBaseButton-secondary"] {
   background: transparent; color: var(--texto); border: 1px solid var(--texto); }
 .stButton > button[kind="secondary"]:hover, .stButton > button[data-testid="stBaseButton-secondary"]:hover {
   background: var(--texto); color: var(--fondo); }
-.stButton > button:focus-visible { outline: 2px solid var(--neg); outline-offset: 2px; }
+.stButton > button:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 .stButton > button:disabled { opacity: .35; cursor: not-allowed; }
 
 /* ---------- Contador ---------- */
@@ -145,7 +145,7 @@ div[data-baseweb="textarea"]:focus-within, div[data-baseweb="base-input"]:focus-
 @media (max-width: 760px) { .nz-pie { grid-template-columns: 1fr; } }
 .nz-pie p { margin: .3rem 0 0; }
 .nz-pie a { color: var(--texto); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.nz-pie a:hover { color: var(--neg); }
+.nz-pie a:hover { color: var(--acento); }
 
 @media (prefers-reduced-motion: reduce) {
   .nz-resultado > *, .nz-esp-banda, .nz-esp-marca { animation: none !important; opacity: 1; transform: none; }
@@ -248,6 +248,7 @@ def texto_resaltado(resultado):
     return ('<div class="nz-etq nz-sec">Por qué: palabras que empujaron hacia esta clase</div>'
             f'<div class="nz-texto" style="--c:{COLORES[etq]}">{"".join(partes)}</div>'
             f'<p class="nz-leyenda">Cuanto más intenso el subrayado, más pesó la palabra hacia «{_esc(etq)}». '
+            'El modelo no descarta palabras vacías («no», «es»), así que también pueden pesar. '
             'Abajo, los términos (palabras y pares de palabras) con más peso.</p>'
             f'<ul class="nz-terminos">{terminos}</ul>')
 
