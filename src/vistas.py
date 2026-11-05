@@ -52,7 +52,7 @@ html, body, .stApp, .stMarkdown, .stMarkdown p { font-family: var(--cuerpo); fon
 .nz-mast { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: end; justify-content: space-between;
            padding-bottom: 1.6rem; border-bottom: 2px solid var(--texto); margin-bottom: 2rem; }
 .nz-mast-txt { flex: 1 1 520px; }
-.nz-kicker, .nz-etq, .nz-cont, .nz-stat span, .nz-b-et, .nz-b-val, .nz-terminos li, .nz-real, .nz-pie-et {
+.nz-kicker, .nz-etq, .nz-cont, .nz-stat span, .nz-terminos li, .nz-real, .nz-pie-et {
   font-family: var(--mono); font-size: 12px; letter-spacing: .09em; text-transform: uppercase; color: var(--texto-2); }
 .nz-mast h1 { font-family: var(--display); font-weight: 500; font-size: clamp(2.1rem, 5vw, 3.5rem); line-height: 1.05;
               letter-spacing: -.02em; margin: .5rem 0 .9rem; padding: 0; color: var(--texto); }
@@ -105,22 +105,28 @@ div[data-baseweb="textarea"]:focus-within, div[data-baseweb="base-input"]:focus-
 .nz-conf { font-family: var(--mono); font-size: 13px; color: var(--texto); }
 .nz-nota { margin: .8rem 0 0; padding-left: .9rem; border-left: 3px solid var(--c); color: var(--texto-2); line-height: 1.5; }
 
-.nz-barras { display: grid; gap: .55rem; margin-bottom: 1.8rem; }
-.nz-barra { display: grid; grid-template-columns: 5.5rem 1fr 3.2rem; gap: .8rem; align-items: center; }
-.nz-barra.nz-top .nz-b-et { color: var(--texto); font-weight: 500; }
-.nz-b-pista { height: 10px; background: rgba(230,235,240,.08); border-radius: 1px; overflow: hidden; }
-.nz-b-pista i { display: block; height: 100%; width: var(--w); background: var(--c); transform-origin: left;
-                animation: nz-barra .8s cubic-bezier(.2,.7,.2,1) both; }
-@keyframes nz-barra { from { transform: scaleX(0); } }
-.nz-b-val { text-align: right; color: var(--texto); }
+.nz-espectro { margin-bottom: 2rem; }
+.nz-esp-pista { position: relative; height: 14px; border-radius: 7px; background: linear-gradient(90deg, var(--neg), var(--neu) 50%, var(--pos)); }
+.nz-esp-banda { position: absolute; top: -7px; bottom: -7px; left: var(--bl); width: var(--bw); border: 1px solid var(--texto);
+                border-radius: 11px; background: rgba(230,235,240,.14); animation: nz-esp-banda .9s cubic-bezier(.2,.7,.2,1) both; }
+.nz-esp-marca { position: absolute; top: -11px; bottom: -11px; left: var(--x); width: 4px; margin-left: -2px; border-radius: 2px;
+                background: var(--texto); box-shadow: 0 0 0 3px var(--fondo); animation: nz-esp-marca .9s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes nz-esp-banda { from { transform: scaleX(.15); opacity: 0; } }
+@keyframes nz-esp-marca { from { opacity: 0; transform: translateY(6px); } }
+.nz-esp-eje { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .5rem; margin-top: 1.3rem; font-family: var(--mono);
+              font-size: 12px; letter-spacing: .09em; text-transform: uppercase; color: var(--texto-2); }
+.nz-esp-eje span:nth-child(2) { text-align: center; }
+.nz-esp-eje span:nth-child(3) { text-align: right; }
+.nz-esp-eje b { display: block; font-family: var(--display); font-weight: 500; font-size: 1.5rem; letter-spacing: -.01em; color: var(--c); margin-top: .15rem; }
+.nz-esp-eje .nz-top { color: var(--texto); }
 
 .nz-sec { margin: 1.8rem 0 .6rem; }
-.nz-texto { background: var(--superficie); border: 1px solid var(--linea); padding: 1.1rem 1.3rem; max-height: 340px;
+.nz-texto { background: var(--superficie); border: 1px solid var(--linea); padding: 1.1rem 1.3rem; max-height: 460px;
             overflow-y: auto; line-height: 1.75; color: var(--texto); }
 .nz-texto mark { color: inherit; padding: 0 .12em; border-radius: 2px;
   background: color-mix(in srgb, var(--c) calc(var(--a) * 55%), transparent);
   box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--c) calc(var(--a) * 100%), transparent); }
-.nz-leyenda { color: var(--texto-2); font-size: 15px; margin: .5rem 0 0; }
+.nz-leyenda { color: var(--texto-2); font-size: 15px; margin: .9rem 0 0; }
 .nz-terminos { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: .9rem 0 0; }
 .nz-terminos li { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--texto);
                   border: 1px solid var(--linea); padding: .15rem .5rem; border-radius: 2px; background: var(--superficie); }
@@ -142,7 +148,7 @@ div[data-baseweb="textarea"]:focus-within, div[data-baseweb="base-input"]:focus-
 .nz-pie a:hover { color: var(--neg); }
 
 @media (prefers-reduced-motion: reduce) {
-  .nz-resultado > *, .nz-b-pista i { animation: none !important; opacity: 1; transform: none; }
+  .nz-resultado > *, .nz-esp-banda, .nz-esp-marca { animation: none !important; opacity: 1; transform: none; }
 }
 """
 
@@ -211,15 +217,22 @@ def veredicto(resultado):
             f'<p class="nz-nota">{_esc(nota)}</p></section>')
 
 
-def barras(resultado):
-    filas = []
-    for clase, p in resultado["probabilidades"].items():
-        top = " nz-top" if clase == resultado["etiqueta"] else ""
-        filas.append(f'<div class="nz-barra{top}" style="--c:{COLORES[clase]};--w:{p * 100:.1f}%">'
-                     f'<span class="nz-b-et">{_esc(clase)}</span>'
-                     '<span class="nz-b-pista"><i></i></span>'
-                     f'<span class="nz-b-val">{_pct(p)}</span></div>')
-    return f'<div class="nz-barras">{"".join(filas)}</div>'
+def espectro(resultado):
+    """Escala de Negativo a Positivo con un marcador y una franja que crece cuando el modelo duda."""
+    p = resultado["probabilidades"]
+    posicion = (p["Positivo"] - p["Negativo"] + 1) / 2 * 100
+    ancho = 6 + 70 * (1 - max(p.values()))
+    izquierda = min(max(posicion - ancho / 2, 0), 100 - ancho)
+    columnas = []
+    for clase in ("Negativo", "Neutro", "Positivo"):
+        top = ' class="nz-top"' if clase == resultado["etiqueta"] else ""
+        columnas.append(f'<span{top} style="--c:{COLORES[clase]}">{clase}<b>{_pct(p[clase])}</b></span>')
+    return (f'<div class="nz-espectro" style="--x:{posicion:.1f}%;--bl:{izquierda:.1f}%;--bw:{ancho:.1f}%">'
+            '<div class="nz-etq nz-sec">Posici\u00f3n en la escala de tono</div>'
+            '<div class="nz-esp-pista"><i class="nz-esp-banda"></i><i class="nz-esp-marca"></i></div>'
+            f'<div class="nz-esp-eje">{"".join(columnas)}</div>'
+            '<p class="nz-leyenda">El marcador sit\u00faa la noticia entre negativo y positivo. '
+            'La franja se ensancha cuando el modelo duda.</p></div>')
 
 
 def texto_resaltado(resultado):
@@ -277,7 +290,7 @@ def pie(rango_entrenamiento, n_train):
 
 def resultado_completo(resultado, metricas=None, real=None):
     """Todo el panel de resultados en un único bloque HTML (permite animarlo en conjunto)."""
-    partes = [veredicto(resultado), barras(resultado), texto_resaltado(resultado),
+    partes = [veredicto(resultado), espectro(resultado), texto_resaltado(resultado),
               comparacion(resultado, metricas)]
     if real:
         partes.append(etiqueta_real(real, resultado["etiqueta"]))

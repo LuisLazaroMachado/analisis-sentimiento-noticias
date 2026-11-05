@@ -71,3 +71,8 @@ def test_contador_mensajes(n, estado, texto):
 def test_el_footer_propio_no_usa_la_etiqueta_footer():
     # El CSS oculta <footer> para quitar el de Streamlit; usar esa etiqueta ocultaría nuestro pie.
     assert "<footer" not in vistas.pie((295, 844), 792)
+
+def test_el_espectro_ubica_el_marcador_y_es_una_linea():
+    html = vistas.espectro(resultado(etiqueta="Positivo"))
+    assert "\n" not in html
+    assert "--x:67.0%" in html  # (0.54 - 0.20 + 1) / 2
