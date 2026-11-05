@@ -4,6 +4,10 @@ Clasificación del tono (**Positivo / Neutro / Negativo**) de 991 noticias en es
 
 **Resultado principal:** el modelo supervisado alcanza **F1 macro 0.58** (accuracy 0.59) en un conjunto de test que no se tocó durante el desarrollo. El léxico queda en F1 macro 0.40.
 
+## Demo
+
+**[Probar la demo en vivo](https://analisis-sentimiento-noticias-luis-lazaro.streamlit.app)**: pega una noticia en español (250 a 1000 palabras) y el modelo estima su tono, muestra qué tan seguro está y subraya las palabras que más pesaron en la decisión. Las apps gratuitas de Streamlit se duermen tras un tiempo sin visitas, así que la primera carga puede tardar unos segundos.
+
 ## Resultados
 
 Evaluación sobre 199 noticias de test (split estratificado 80/20, `random_state=42`).
@@ -35,7 +39,7 @@ Matriz de confusión (filas = real, columnas = predicho; orden Negativo, Neutro,
 
 ## Datos
 
-999 noticias con etiqueta de tono (Positivo / Neutro / Negativo) de medios de Argentina, Chile, Colombia, Ecuador, México, Paraguay, Perú y Uruguay, más 999 noticias sin etiqueta. Procedencia y limpieza en [`data/README.md`](data/README.md).
+999 noticias con etiqueta de tono (Positivo / Neutro / Negativo) de medios de Argentina, Chile, Colombia, Ecuador, México, Paraguay, Perú y Uruguay. Procedencia y limpieza en [`data/README.md`](data/README.md).
 
 Limpieza aplicada al set etiquetado: 1 fila corrupta (columnas desplazadas), 2 noticias sin cuerpo y 5 títulos duplicados eliminados (999 → 991). Los duplicados se eliminan antes de dividir para evitar fuga de datos entre train y test.
 
@@ -59,6 +63,7 @@ Limpieza aplicada al set etiquetado: 1 fila corrupta (columnas desplazadas), 2 n
 - Dataset pequeño (991 noticias) y un único split. El resultado en test tiene un margen de error amplio.
 - El criterio de etiquetado no está documentado, así que "tono" puede no coincidir con lo que mide un léxico.
 - No se probaron modelos de embeddings ni transformers, ni se hizo análisis de errores por país o por medio.
+- El modelo no filtra palabras vacías, por lo que la explicación por palabras de la demo incluye términos como «no» o «es».
 
 ## Reproducir
 
@@ -67,11 +72,13 @@ Requiere Python 3.12. Los comandos se ejecutan desde la raíz del repositorio.
 ```bash
 git clone https://github.com/LuisLazaroMachado/analisis-sentimiento-noticias
 cd analisis-sentimiento-noticias
-pip install -r requirements.txt
+pip install -r requirements-dev.txt   # incluye pytest
 
 python src/limpiar_datos.py        # genera data/noticias_etiquetadas_limpio.csv
 python src/dividir_datos.py        # genera data/train.csv y data/test.csv
 python src/evaluar_test.py         # tabla final de resultados
+pytest                             # tests
+streamlit run app.py               # demo local
 ```
 
 Scripts opcionales: `calibrar_umbral.py`, `comparar_configuraciones.py` (selección de hiperparámetros) e `interpretar_modelo.py` (palabras más influyentes por clase).
@@ -79,8 +86,11 @@ Scripts opcionales: `calibrar_umbral.py`, `comparar_configuraciones.py` (selecci
 ## Estructura
 
 ```
-data/    datos de entrada y particiones train/test
-src/     lexicon.py (baseline) y scripts del pipeline
+app.py     demo en Streamlit
+data/      datos de entrada y particiones train/test
+src/       baseline léxico, modelo, predicción, vistas y scripts del pipeline
+tests/     tests de datos, léxico, modelo, predicción y vistas
+results/   métricas de la evaluación final (metricas.json)
 ```
 
 ## Uso de asistencia de IA

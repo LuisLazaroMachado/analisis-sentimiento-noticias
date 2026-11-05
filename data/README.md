@@ -11,7 +11,6 @@ Los datos se usan aquí únicamente con fines educativos y de portafolio.
 | Archivo | Contenido | Origen |
 |---|---|---|
 | `noticias_con_tono.xlsx` | 999 noticias con etiqueta (`Tono General`) | Original |
-| `noticias_sin_tono.xlsx` | 999 noticias sin etiqueta | Original |
 | `noticias_etiquetadas_limpio.csv` | 991 noticias etiquetadas, ya limpias | Generado por `src/limpiar_datos.py` |
 | `train.csv` | 792 noticias (80%) | Generado por `src/dividir_datos.py` |
 | `test.csv` | 199 noticias (20%) | Generado por `src/dividir_datos.py` |
@@ -31,4 +30,4 @@ Resultado: 999 → 991 noticias (394 Positivo, 319 Neutro, 278 Negativo).
 
 ## Nota
 
-`noticias_sin_tono.xlsx` no se ha usado todavía en los experimentos, porque no tiene etiquetas con las que evaluar.
+El set original incluía 999 noticias sin etiqueta. No se usó en los experimentos y no se incluye en este repositorio.
