@@ -262,7 +262,7 @@ def comparacion(resultado, metricas=None):
     if lex["palabras_encontradas"]:
         detalle = "Palabras del diccionario halladas: " + ", ".join(_esc(p) for p in lex["palabras_encontradas"][:8])
     else:
-        detalle = "No encontró ninguna palabra de su diccionario (le pasa a casi 1 de cada 4 noticias)."
+        detalle = "No encontró ninguna palabra de su diccionario (le pasa a cerca de 1 de cada 7 noticias)."
     return ('<div class="nz-etq nz-sec">Comparación con el baseline</div><div class="nz-comp">'
             f'<div style="--c:{COLORES[resultado["etiqueta"]]}"><div class="nz-etq">Modelo supervisado</div>'
             f'<div class="nz-comp-v">{_esc(resultado["etiqueta"])}</div>'
